@@ -3,10 +3,12 @@ param(
     [string]$ProfilePath,
     [uri]$SiteUrl = 'https://mwzsystems-001-site9.etempurl.com/',
     [switch]$InitializeCalendar,
-    [switch]$PrepareOnly
+    [switch]$PrepareOnly, [switch]$AprobadoPRD
 )
 
 $ErrorActionPreference = 'Stop'
+# Candado (usuario, 2026-12-29): este sitio es PRODUCCION. Solo se publica cuando el usuario lo pide expresamente.
+if (!$AprobadoPRD -and !$PrepareOnly) { throw 'Este sitio es PRD: no se publica sin aprobacion expresa del usuario (-AprobadoPRD).' }
 $taskRoot = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..'))
 $taskProject = Join-Path $taskRoot 'MedicApp\MedicApp.csproj'
 if (!(Test-Path -LiteralPath $taskProject)) { throw 'Ejecuta este script desde la carpeta scripts del proyecto MedicApp.' }
