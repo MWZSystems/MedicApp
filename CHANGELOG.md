@@ -1,5 +1,10 @@
 # Changelog
 
+## [Desarrollo 1.0.0] - 2026-12-30 (hora fija de Chihuahua)
+
+- Con la zona Chihuahua, la hora es siempre UTC-6 y ya no depende de la tabla de zonas del servidor, que daba UTC-7. Una consulta capturada con la hora actual ya no se rechaza como futura.
+- Las citas registradas antes con esa zona se guardaron una hora después de la que se eligió, así que se verán una hora más tarde. Revisar las citas futuras después de publicar.
+
 ## [Desarrollo 1.0.0] - 2026-12-30 (prueba del tablero a fin de mes)
 
 - `DashboardTests` comparaba las citas del mes de la clínica con las de la semana del médico y fallaba cuando la semana cruza de mes. Ahora compara mes con mes: el total de la clínica debe incluir las citas de otro médico. No cambia la aplicación.

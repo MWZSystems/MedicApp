@@ -54,6 +54,16 @@ public class RulesTests
         var clock = new MedicalClock(Options.Create(new MedicalOptions()), TimeProvider.System);
         Assert.Equal(Start, clock.ToUtc(clock.Local(Start)));
     }
+    [Theory]
+    [InlineData("America/Chihuahua", "2026-01-15T18:00:00", 12)]
+    [InlineData("America/Chihuahua", "2026-07-15T18:00:00", 12)]
+    [InlineData("America/Chihuahua", "2020-07-15T18:00:00", 12)]
+    [InlineData("America/Hermosillo", "2026-07-15T18:00:00", 11)]
+    public void Clock_Chihuahua_UsesFixedUtcMinusSix(string zone, string utc, int hour)
+    {
+        var clock = new MedicalClock(Options.Create(new MedicalOptions { TimeZoneId = zone }), TimeProvider.System);
+        Assert.Equal(hour, clock.Local(DateTime.Parse(utc, System.Globalization.CultureInfo.InvariantCulture)).Hour);
+    }
     [Fact]
     public void Clock_NonexistentOrAmbiguousTime_Rejects()
     {
