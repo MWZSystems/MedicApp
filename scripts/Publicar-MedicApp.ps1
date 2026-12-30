@@ -60,6 +60,7 @@ try {
     # (no hay STG todavia). Va solo en el paquete publicado: en este equipo la app sigue diciendo DEV.
     $taskAmbiente = $taskSecrets.'Publish:Ambiente'; if (!$taskAmbiente -and $taskSecrets.Publish) { $taskAmbiente = $taskSecrets.Publish.Ambiente }; if (!$taskAmbiente) { throw 'Falta Publish:Ambiente (STG, PRD o DEV) en los secretos de MedicApp. No se publicó.' }
     if ($taskAmbiente -notin @('STG','PRD','DEV')) { throw 'Publish:Ambiente debe ser STG, PRD o DEV.' }
+    $taskBaseAmbiente = if ($taskSqlServer -eq 'sql1001.site4now.net') { 'STG' } else { 'PRD' }; if ($taskAmbiente -ne $taskBaseAmbiente) { throw "El ambiente $taskAmbiente no coincide con la base de la conexión ($taskBaseAmbiente). No se publicó." }
     $taskProduction = @{ ConnectionStrings = @{ Workforce = $taskSiteConnection }; AllowedHosts = $SiteUrl.Host; Medical = @{ DataDirectory = 'App_Data' }; Mwz = @{ Ambiente = $taskAmbiente } }
     $taskProduction | ConvertTo-Json -Depth 5 | Set-Content -LiteralPath $taskPrivateFile -Encoding UTF8
     if ($PrepareOnly) {
