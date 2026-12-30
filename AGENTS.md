@@ -1,10 +1,17 @@
 # Trabajo en MedicApp
 
-- Instrucción permanente del usuario, 30 de octubre de 2026: al cerrar cambios hacer commit, push y publish de MedicApp, sin volver a pedir confirmación. Verificar cada paso e informar el resultado real.
+## Publicar: solo con petición expresa del usuario
+Instrucción del usuario, 2026-12-29: ninguna aplicación publica en producción (PRD) sin su permiso. Sustituye a toda indicación anterior de este archivo de publicar al cerrar un cambio.
+- Al cerrar un cambio se hace commit y push a la rama de desarrollo, y se informa que no se publicó.
+- Una autorización para publicar vale solo para esa vez, y no incluye migraciones ni cambios de datos.
+- El ambiente es obligatorio y debe coincidir con la base de la conexión: PRD es `db_acaa35_trainify` y STG es `db_acaa35_trainifystg2`. No ponerle un valor por omisión ni quitar esa comprobación.
+- `.claude/hooks/ask-before-prd.ps1` pide aprobación antes de publicar o de subir a `main`, y `.claude/hooks/block-destructive-git.ps1` rechaza los comandos de Git que pierden trabajo. No desactivarlos ni buscar otra forma de hacerlo.
+
+- Instrucción permanente del usuario, 30 de octubre de 2026: al cerrar cambios hacer commit y push de MedicApp, sin volver a pedir confirmación (publicar, solo cuando el usuario lo pida). Verificar cada paso e informar el resultado real.
 - Repositorio propio: https://github.com/MWZSystems/MedicApp. Conservar el trabajo remoto y local; no forzar ni sobrescribir historiales ajenos.
 - Publicar exclusivamente MedicApp en su sitio site9 con `scripts/Publicar-MedicApp.ps1`; comprobar la raíz, /Account/Login y /health. No usar los sitios de WFMCore o Trainify.
 - No guardar conexiones, contraseñas, perfiles privados, claves de sesión, datos ni respaldos en Git o en assets de Releases.
-- Instrucción permanente del usuario, 1 de noviembre de 2026: MedicApp sigue en desarrollo y permanece en v1.0.0. Mantener Version en 1.0.0 y acumular los cambios de desarrollo sin incrementar versiones ni crear tags, ramas o Releases por cada cambio. Continuar commit, push y publish. Solo cambiar la versión o crear otra entrega cuando el usuario lo solicite. Los commits identifican cada actualización; las entregas ya publicadas quedan como historial, sin reescribir tags ni borrar assets.
+- Instrucción permanente del usuario, 1 de noviembre de 2026: MedicApp sigue en desarrollo y permanece en v1.0.0. Mantener Version en 1.0.0 y acumular los cambios de desarrollo sin incrementar versiones ni crear tags, ramas o Releases por cada cambio. Continuar commit y push. Solo cambiar la versión o crear otra entrega cuando el usuario lo solicite. Los commits identifican cada actualización; las entregas ya publicadas quedan como historial, sin reescribir tags ni borrar assets.
 - Ejecutar compilación y pruebas pertinentes antes de publicar. Documentar con claridad lo que está implementado, verificado y pendiente.
 - No modificar ni publicar WFMCore o Trainify como efecto implícito de cambios de MedicApp. El contrato laboral está preparado; su integración efectiva requiere cambios coordinados y probados en WFMCore.
 - Publicar no autoriza por sí solo restauraciones, borrados, restablecimientos de cuentas ni migraciones destructivas de la base compartida.
