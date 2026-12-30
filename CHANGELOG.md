@@ -1,5 +1,9 @@
 # Changelog
 
+## [Desarrollo 1.0.0] - 2026-12-30 (estándar de Claude Code)
+
+- Se agregan `CLAUDE.md` y las reglas, guías y revisores de `.claude`. No cambia la aplicación.
+
 ## [Desarrollo 1.0.0] - 2026-12-30 (site9 con la base STG)
 
 - Instrucción del usuario: `site9` se publica con la base STG (`db_acaa35_trainifystg2`). Se unieron los cambios hechos en dos equipos: los instaladores y scripts de datos trabajan con STG.
