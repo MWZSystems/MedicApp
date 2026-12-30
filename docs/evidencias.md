@@ -39,6 +39,6 @@ Tras compilar Release, aplicar explícitamente:
 ./scripts/Actualizar-Esquema.ps1 -AdminUserName medicadmin
 ```
 
-El script comprueba sql1002 / db_acaa35_trainify y que el actor activo administra accesos; aplica migraciones sin generar datos, cambiar usuarios ni reconfigurar agenda. El inicio web no aplica migraciones. Para una instalación con roles restringidos, el operador aplica 02_RuntimeRoles.sql tras la actualización. Publicar luego con el perfil de site9 sin InitializeCalendar. La salud del sitio comprueba que la nueva tabla sea accesible.
+El script comprueba sql1001 / db_acaa35_trainifystg2 (STG) y que el actor activo administra accesos; aplica migraciones sin generar datos, cambiar usuarios ni reconfigurar agenda. El inicio web no aplica migraciones. Para una instalación con roles restringidos, el operador aplica 02_RuntimeRoles.sql tras la actualización. Publicar luego con el perfil de site9 sin InitializeCalendar. La salud del sitio comprueba que la nueva tabla sea accesible.
 
 No se cargan documentos ni incapacidades ficticias en producción. Las pruebas crean datos y archivos sintéticos en carpetas/base LocalDB con GUID exclusivo y los retiran al terminar. Se verifican carga/descarga, cifrado, auditoría, permisos, captura administrativa, idempotencia concurrente, rechazo de formatos/tamaños, cuotas, corrupción y compensación de archivos cuando falla SQL. La integración efectiva de asistencia/overtime sigue pendiente en WFMCore.

@@ -1,6 +1,6 @@
 # Instalación de MedicApp 1.0.0
 
-Destino común confirmado por el usuario: `sql1002.site4now.net / db_acaa35_trainify`. No usar el destino de la captura inicial (`sql1003 / trainifychdb`). La contraseña y la cuenta SQL de ejecución se configuran fuera del código.
+Destino común confirmado por el usuario: `sql1001.site4now.net / db_acaa35_trainifystg2` (STG, desde el 2026-12-29). No usar el destino de la captura inicial (`sql1003 / trainifychdb`). La contraseña y la cuenta SQL de ejecución se configuran fuera del código.
 
 1. Instalar SDK .NET 10 y SQL Server 2019+ para desarrollo. La instancia existente debe tener el contrato compartido de WFMCore compatible con `MWZ.Workforce.Shared` 1.5.0. El paquete está incluido; no se compila ni modifica Trainify.
 2. Restaurar y compilar desde la raíz:

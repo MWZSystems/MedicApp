@@ -3,7 +3,7 @@ param(
     [string]$ProfilePath,
     [uri]$SiteUrl = 'https://mwzsystems-001-site9.etempurl.com/',
     [switch]$InitializeCalendar,
-    [switch]$PrepareOnly
+    [switch]$PrepareOnly, [switch]$AprobadoPRD
 )
 
 $ErrorActionPreference = 'Stop'
@@ -23,6 +23,8 @@ $taskConnectionBuilder.set_ConnectionString($taskConnection)
 $taskSqlServer = if ($taskConnectionBuilder.ContainsKey('Server')) { $taskConnectionBuilder['Server'] } else { $taskConnectionBuilder['Data Source'] }
 $taskSqlDatabase = if ($taskConnectionBuilder.ContainsKey('Database')) { $taskConnectionBuilder['Database'] } else { $taskConnectionBuilder['Initial Catalog'] }
 if (-not (($taskSqlServer -eq 'sql1002.site4now.net' -and $taskSqlDatabase -eq 'db_acaa35_trainify') -or ($taskSqlServer -eq 'sql1001.site4now.net' -and $taskSqlDatabase -eq 'db_acaa35_trainifystg2'))) { throw 'La conexión no corresponde a la base común autorizada.' }
+# Candado (usuario, 2026-12-29): nada se publica con la base PRD sin su aprobacion expresa. Desde 2026-12-30 site9 usa STG.
+if ($taskSqlServer -ne 'sql1001.site4now.net' -and !$AprobadoPRD -and !$PrepareOnly) { throw 'PRD: no se publica sin aprobacion expresa del usuario (-AprobadoPRD).' }
 $taskDeploySql = [System.Data.SqlClient.SqlConnectionStringBuilder]::new($taskConnection)
 # Conexion del sitio (USUARIOS_SQL_POR_APLICACION.md, en Trainify): ConnectionStrings:Workforce es la de despliegue y solo se usa
 # desde este equipo. El sitio recibe ConnectionStrings:WorkforceSite, con un usuario SQL propio y de permisos minimos.

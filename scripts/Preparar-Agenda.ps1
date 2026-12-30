@@ -11,7 +11,7 @@ $taskBuilder = [System.Data.Common.DbConnectionStringBuilder]::new()
 $taskBuilder.set_ConnectionString($taskConnection)
 $taskServer = if ($taskBuilder.ContainsKey('Server')) { $taskBuilder['Server'] } else { $taskBuilder['Data Source'] }
 $taskDatabase = if ($taskBuilder.ContainsKey('Database')) { $taskBuilder['Database'] } else { $taskBuilder['Initial Catalog'] }
-if ($taskServer -ne 'sql1002.site4now.net' -or $taskDatabase -ne 'db_acaa35_trainify') { throw 'Destino distinto de la base compartida autorizada.' }
+if ($taskServer -ne 'sql1001.site4now.net' -or $taskDatabase -ne 'db_acaa35_trainifystg2') { throw 'Destino distinto de la base compartida autorizada.' }
 $taskPreviousCalendarAdmin = $env:Bootstrap__CalendarAdminUserName
 $taskPreviousActor = $env:Bootstrap__UserName
 $taskPreviousConnection = $env:ConnectionStrings__Workforce

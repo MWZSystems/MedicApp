@@ -7,7 +7,7 @@
 -- Reversa: ejecutar el bloque del final de este archivo, que deja las vistas como las creó 01 (sin SCHEMABINDING).
 SET NOCOUNT ON;
 SET XACT_ABORT ON;
-IF DB_NAME() <> N'db_acaa35_trainify' AND DB_NAME() NOT LIKE N'MedicApp[_]Test[_]%'
+IF DB_NAME() <> N'db_acaa35_trainifystg2' AND DB_NAME() NOT LIKE N'MedicApp[_]Test[_]%'
 BEGIN
     THROW 50000, N'Destino no autorizado para esta entrega de MedicApp.', 1;
 END;

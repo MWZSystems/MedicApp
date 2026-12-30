@@ -16,7 +16,7 @@ dotnet build MedicApp.slnx -c Release --no-restore --warnaserror
 dotnet test MedicApp.slnx -c Release --no-restore
 ```
 
-Configurar `ConnectionStrings:Workforce` fuera del repositorio; la base definitiva confirmada es sql1002 / db_acaa35_trainify. Revisar [instalación](docs/instalacion.md) para ejecutar los scripts, habilitar el primer administrador y levantar HTTPS. No hay contraseña predeterminada ni migración automática al inicio.
+Configurar `ConnectionStrings:Workforce` fuera del repositorio; la base definitiva confirmada es sql1001 / db_acaa35_trainifystg2 (STG). Revisar [instalación](docs/instalacion.md) para ejecutar los scripts, habilitar el primer administrador y levantar HTTPS. No hay contraseña predeterminada ni migración automática al inicio.
 
 ## Configuración integral 1.8.0
 

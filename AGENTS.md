@@ -1,13 +1,15 @@
 # Trabajo en MedicApp
 
 ## Publicar: solo con petición expresa del usuario
-Instrucción del usuario, 2026-12-29: ninguna aplicación publica en producción (PRD) sin su permiso. Sustituye a toda indicación anterior de este archivo de publicar al cerrar un cambio.
-- Al cerrar un cambio se hace commit y push a la rama de desarrollo, y se informa que no se publicó.
-- Una autorización para publicar vale solo para esa vez, y no incluye migraciones ni cambios de datos.
-- El ambiente es obligatorio y debe coincidir con la base de la conexión: PRD es `db_acaa35_trainify` y STG es `db_acaa35_trainifystg2`. No ponerle un valor por omisión ni quitar esa comprobación.
+Instrucción del usuario, 2026-12-29. Sustituye a toda indicación anterior de este archivo de publicar al cerrar un cambio.
+- No publicar hasta que el usuario lo pida expresamente. Una autorización vale solo para esa vez, y no incluye migraciones ni cambios de datos.
+- MedicApp tiene un solo sitio, `mwzsystems-001-site9`. Instrucción del usuario, 2026-12-30: se publica ahí con la base STG (antes era el sitio de producción).
+- Base compartida de trabajo: STG, `sql1001.site4now.net` / `db_acaa35_trainifystg2`. No apuntar a la base de PRD (`db_acaa35_trainify`).
+- El publicador compara `Publish:Ambiente` con la base de la conexión y, si es la de PRD, exige además `-AprobadoPRD`. No quitar esas comprobaciones ni ponerles un valor por omisión.
 - `.claude/hooks/ask-before-prd.ps1` pide aprobación antes de publicar o de subir a `main`, y `.claude/hooks/block-destructive-git.ps1` rechaza los comandos de Git que pierden trabajo. No desactivarlos ni buscar otra forma de hacerlo.
 
-- Instrucción permanente del usuario, 30 de octubre de 2026: al cerrar cambios hacer commit y push de MedicApp, sin volver a pedir confirmación (publicar, solo cuando el usuario lo pida). Verificar cada paso e informar el resultado real.
+## Reglas generales
+- Instrucción permanente del usuario, 30 de octubre de 2026: al cerrar cambios hacer commit y push de MedicApp, sin volver a pedir confirmación; publicar solo con petición expresa. Verificar cada paso e informar el resultado real.
 - Repositorio propio: https://github.com/MWZSystems/MedicApp. Conservar el trabajo remoto y local; no forzar ni sobrescribir historiales ajenos.
 - Publicar exclusivamente MedicApp en su sitio site9 con `scripts/Publicar-MedicApp.ps1`; comprobar la raíz, /Account/Login y /health. No usar los sitios de WFMCore o Trainify.
 - No guardar conexiones, contraseñas, perfiles privados, claves de sesión, datos ni respaldos en Git o en assets de Releases.

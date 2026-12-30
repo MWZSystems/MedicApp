@@ -1,5 +1,10 @@
 # Changelog
 
+## [Desarrollo 1.0.0] - 2026-12-30 (site9 con la base STG)
+
+- Instrucción del usuario: `site9` se publica con la base STG (`db_acaa35_trainifystg2`). Se unieron los cambios hechos en dos equipos: los instaladores y scripts de datos trabajan con STG.
+- El publicador compara `Publish:Ambiente` con la base de la conexión y pide `-AprobadoPRD` solo cuando la base es la de PRD.
+
 ## [Desarrollo 1.0.0] - 2026-12-30 (Identity 10.0.16 por avisos de seguridad)
 
 - `Microsoft.AspNetCore.Identity.EntityFrameworkCore` queda como referencia directa en 10.0.16 (antes llegaba 10.0.14 por `MWZ.Workforce.Shared`). Quita los avisos GHSA-47j5-f64q-w7xc y GHSA-fq9x-gv3c-8fxr; el paquete compartido no cambia.
