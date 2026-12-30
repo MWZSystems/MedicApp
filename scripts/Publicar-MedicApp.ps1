@@ -58,7 +58,7 @@ try {
     }
     # Ambiente de la barra superior (MWZSystem.Ui 1.8.0+): Publish:Ambiente de User Secrets o PRD, porque site9 es produccion
     # (no hay STG todavia). Va solo en el paquete publicado: en este equipo la app sigue diciendo DEV.
-    $taskAmbiente = $taskSecrets.'Publish:Ambiente'; if (!$taskAmbiente -and $taskSecrets.Publish) { $taskAmbiente = $taskSecrets.Publish.Ambiente }; if (!$taskAmbiente) { $taskAmbiente = 'PRD' }
+    $taskAmbiente = $taskSecrets.'Publish:Ambiente'; if (!$taskAmbiente -and $taskSecrets.Publish) { $taskAmbiente = $taskSecrets.Publish.Ambiente }; if (!$taskAmbiente) { throw 'Falta Publish:Ambiente (STG, PRD o DEV) en los secretos de MedicApp. No se publicó.' }
     if ($taskAmbiente -notin @('STG','PRD','DEV')) { throw 'Publish:Ambiente debe ser STG, PRD o DEV.' }
     $taskProduction = @{ ConnectionStrings = @{ Workforce = $taskSiteConnection }; AllowedHosts = $SiteUrl.Host; Medical = @{ DataDirectory = 'App_Data' }; Mwz = @{ Ambiente = $taskAmbiente } }
     $taskProduction | ConvertTo-Json -Depth 5 | Set-Content -LiteralPath $taskPrivateFile -Encoding UTF8
