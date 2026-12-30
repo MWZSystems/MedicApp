@@ -1,5 +1,9 @@
 # Changelog
 
+## [Desarrollo 1.0.0] - 2026-12-30 (prueba del tablero a fin de mes)
+
+- `DashboardTests` comparaba las citas del mes de la clínica con las de la semana del médico y fallaba cuando la semana cruza de mes. Ahora compara mes con mes: el total de la clínica debe incluir las citas de otro médico. No cambia la aplicación.
+
 ## [Desarrollo 1.0.0] - 2026-12-30 (estándar de Claude Code)
 
 - Se agregan `CLAUDE.md` y las reglas, guías y revisores de `.claude`. No cambia la aplicación.

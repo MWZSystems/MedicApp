@@ -41,7 +41,7 @@ public class DashboardTests(SqlFixture fixture)
         var otherWindow = new AvailabilityWindow { DoctorId = second.Id, StartsAt = now.AddMinutes(-30), EndsAt = now.AddHours(2), SlotMinutes = 15, UpdatedById = "doctor" };
         db.Windows.Add(otherWindow); await db.SaveChangesAsync();
         var mine = new Appointment { PersonId = fixture.EmployeeId, DoctorId = fixture.DoctorId, AvailabilityWindowId = window.Id, StartsAt = now.AddMinutes(1), EndsAt = now.AddMinutes(16), RequestKey = Guid.NewGuid(), UpdatedById = "doctor" };
-        var theirs = new Appointment { PersonId = fixture.EmployeeId, DoctorId = second.Id, AvailabilityWindowId = otherWindow.Id, StartsAt = now.AddMinutes(1), EndsAt = now.AddMinutes(16), Status = AppointmentStatus.Attended, RequestKey = Guid.NewGuid(), UpdatedById = "doctor" };
+        var theirs = new Appointment { PersonId = fixture.EmployeeId, DoctorId = second.Id, AvailabilityWindowId = otherWindow.Id, StartsAt = now, EndsAt = now.AddMinutes(16), Status = AppointmentStatus.Attended, RequestKey = Guid.NewGuid(), UpdatedById = "doctor" };
         db.Appointments.AddRange(mine, theirs); await db.SaveChangesAsync();
         try
         {
@@ -52,7 +52,9 @@ public class DashboardTests(SqlFixture fixture)
             // El perfil de administración ve toda la clínica: las citas de los dos médicos.
             Assert.Equal(["DashMonth", "ActiveLeaves", "DashDoctors"], doctor.Clinic.Select(x => x.Label));
             Assert.Equal(await db.Appointments.CountAsync(x => x.Available && x.StartsAt >= monthStart && x.StartsAt < monthEnd), (int)doctor.ClinicMonth!.Items.Sum(x => x.Value));
-            Assert.True(doctor.ClinicMonth.Items.Sum(x => x.Value) > doctor.DoctorWeek.Items.Sum(x => x.Value) - 1);
+            // Se compara mes con mes: la semana puede cruzar al mes siguiente y tener más citas que el mes en curso.
+            var ownMonth = await db.Appointments.CountAsync(x => x.Available && x.DoctorId == fixture.DoctorId && x.StartsAt >= monthStart && x.StartsAt < monthEnd);
+            Assert.True(doctor.ClinicMonth.Items.Sum(x => x.Value) > ownMonth);
             Assert.Equal(6, doctor.ClinicWeeks!.Points.Count);
             Assert.Equal(doctor.ClinicWeeks.Points[^1].Value, await db.Appointments.CountAsync(x => x.Available && x.StartsAt >= weekStart && x.StartsAt < weekEnd));
 
