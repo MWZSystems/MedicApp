@@ -22,7 +22,7 @@ $taskConnectionBuilder = [System.Data.Common.DbConnectionStringBuilder]::new()
 $taskConnectionBuilder.set_ConnectionString($taskConnection)
 $taskSqlServer = if ($taskConnectionBuilder.ContainsKey('Server')) { $taskConnectionBuilder['Server'] } else { $taskConnectionBuilder['Data Source'] }
 $taskSqlDatabase = if ($taskConnectionBuilder.ContainsKey('Database')) { $taskConnectionBuilder['Database'] } else { $taskConnectionBuilder['Initial Catalog'] }
-if ($taskSqlServer -ne 'sql1002.site4now.net' -or $taskSqlDatabase -ne 'db_acaa35_trainify') { throw 'La conexión no corresponde a la base común autorizada.' }
+if (-not (($taskSqlServer -eq 'sql1002.site4now.net' -and $taskSqlDatabase -eq 'db_acaa35_trainify') -or ($taskSqlServer -eq 'sql1001.site4now.net' -and $taskSqlDatabase -eq 'db_acaa35_trainifystg2'))) { throw 'La conexión no corresponde a la base común autorizada.' }
 $taskDeploySql = [System.Data.SqlClient.SqlConnectionStringBuilder]::new($taskConnection)
 # Conexion del sitio (USUARIOS_SQL_POR_APLICACION.md, en Trainify): ConnectionStrings:Workforce es la de despliegue y solo se usa
 # desde este equipo. El sitio recibe ConnectionStrings:WorkforceSite, con un usuario SQL propio y de permisos minimos.
