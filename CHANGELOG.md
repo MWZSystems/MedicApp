@@ -1,5 +1,10 @@
 # Changelog
 
+## [Desarrollo 1.0.0] - 2026-12-30 (Identity 10.0.16 por avisos de seguridad)
+
+- `Microsoft.AspNetCore.Identity.EntityFrameworkCore` queda como referencia directa en 10.0.16 (antes llegaba 10.0.14 por `MWZ.Workforce.Shared`). Quita los avisos GHSA-47j5-f64q-w7xc y GHSA-fq9x-gv3c-8fxr; el paquete compartido no cambia.
+- En el sitio, `Microsoft.Extensions.Identity.Core` viene del runtime de ASP.NET Core del servidor, no de la publicación: la corrección completa necesita ahí el runtime 10.0.16 o posterior. Sin comprobar en el hosting.
+
 ## [Desarrollo 1.0.0] - 2026-11-25 (listas que empiezan vacías)
 
 - Regla común (la misma de Trainify): en un formulario, una lista sin dato guardado empieza en «Selecciona…» y es obligatoria, para que nadie guarde la primera opción sin elegirla.
