@@ -6,3 +6,19 @@ body {
     --id-radio-tarjeta: 1.75rem;
     --id-celda: .65rem;
 }
+
+
+/* Login moderno split-screen — MedicApp (teal clínico y menta) */
+.mwz-login-wrap { max-width: 960px; margin: 1.5rem auto; padding: 0 .75rem; }
+.mwz-login-medic .mwz-login-card { display: grid; grid-template-columns: .94fr 1.06fr; border-radius: 22px; overflow: hidden; background: #fff; box-shadow: 0 24px 56px rgba(4, 47, 46, .16); border: 1px solid rgba(15, 118, 110, .14); min-height: 520px; }
+.mwz-login-medic .mwz-login-form-pane { padding: 2.3rem 2.2rem; display: flex; flex-direction: column; justify-content: center; background: #fff; }
+.mwz-login-brand-light { display: flex; align-items: center; gap: .85rem; margin-bottom: 1.5rem; }
+.mwz-login-avatar-light { width: 48px; height: 48px; border-radius: 14px; background: linear-gradient(135deg, #0f766e, #14b8a6); color: #fff; display: inline-flex; align-items: center; justify-content: center; box-shadow: 0 8px 20px rgba(15, 118, 110, .25); }
+.mwz-login-medic .mwz-login-kicker { display: block; font-size: .74rem; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; color: #0f766e; }
+.mwz-login-medic .mwz-login-form-pane h1 { margin: .1rem 0 0; font-size: 1.55rem; font-weight: 800; color: #042f2e; }
+.mwz-login-medic .mwz-login-submit { min-height: 48px; border-radius: 12px; font-weight: 700; border: 0; background: linear-gradient(90deg, #0f766e 0%, #0d9488 55%, #14b8a6 100%); box-shadow: 0 10px 22px rgba(15, 118, 110, .26); }
+.mwz-login-medic .mwz-login-hero { display: flex; flex-direction: column; justify-content: space-between; padding: 2rem 2.2rem 2.3rem; color: #fff; background: linear-gradient(180deg, rgba(4,47,46,.28) 0%, rgba(4,47,46,.08) 45%, rgba(4,47,46,.9) 100%), url("../img/login-hero.jpg") center/cover no-repeat; }
+.mwz-login-pill { align-self: flex-end; padding: .35rem .8rem; border-radius: 999px; background: rgba(255,255,255,.15); border: 1px solid rgba(255,255,255,.26); font-size: .76rem; font-weight: 600; color: #f0fdfa; }
+.mwz-login-medic .mwz-login-hero-copy h2 { margin: 0; font-size: 2.1rem; font-weight: 800; color: #fff; }
+.mwz-login-medic .mwz-login-hero-copy p { margin: .5rem 0 0; font-size: .92rem; color: rgba(240, 253, 250, .9); line-height: 1.5; }
+@media (max-width: 820px) { .mwz-login-medic .mwz-login-card { grid-template-columns: 1fr; min-height: auto; } .mwz-login-medic .mwz-login-hero { order: -1; min-height: 200px; padding: 1.3rem 1.4rem; } .mwz-login-medic .mwz-login-form-pane { padding: 1.5rem 1.4rem; } }
