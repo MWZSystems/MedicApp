@@ -60,7 +60,7 @@
     headerToolbar: { left: "prev,next today", center: "title", right: "dayGridMonth,timeGridWeek,timeGridDay,listWeek" },
     buttonIcons: false,
     buttonText: { prev: "‹", next: "›", today: labels.todayLabel, month: labels.monthLabel, week: labels.weekLabel, day: labels.dayLabel, list: labels.listLabel },
-    height: 650, expandRows: true, firstDay: 1, navLinks: true, now: `${labels.today}T00:00:00`, nowIndicator: false,
+    height: 650, expandRows: true, eventMinHeight: 26, firstDay: 1, navLinks: true, now: `${labels.today}T00:00:00`, nowIndicator: false,
     editable: false, dayMaxEvents: 3, eventDisplay: "block", eventTimeFormat: { hour: "2-digit", minute: "2-digit", hour12: false },
     slotLabelFormat: { hour: "2-digit", minute: "2-digit", hour12: false }, slotDuration: `00:${labels.slotMinutes.padStart(2, "0")}:00`, scrollTime: "07:00:00",
     events: (info, success, failure) => {
@@ -112,7 +112,7 @@
     action.replaceChildren(new Option(labels.chooseOption, ""));
     if (detail.canCancel) { action.add(new Option(labels.cancel, "3")); }
     if (detail.canAttend) { action.add(new Option(labels.attended, "2")); action.add(new Option(labels.noShow, "4")); }
-    detailForm.hidden = !action.options.length; updateReason(); modal.show();
+    detailForm.hidden = action.options.length < 2; updateReason(); modal.show();
   };
   action.addEventListener("change", updateReason);
   detailForm.addEventListener("submit", async event => {

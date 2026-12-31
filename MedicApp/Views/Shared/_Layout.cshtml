@@ -7,6 +7,8 @@
     cuenta, con las mismas políticas de antes; el marcado del menú, los avisos y la carga son del paquete.
 *@
 @{
+    // El marco común espera un texto: con el de T[...] tal cual, la pestaña decía siempre «MedicApp».
+    if (ViewData["Title"] is LocalizedString title) { ViewData["Title"] = title.Value; }
     var signed = User.Identity?.IsAuthenticated == true;
     var current = ViewContext.RouteData.Values["controller"]?.ToString();
     var menu = new List<MwzMenuItem>();
@@ -17,34 +19,36 @@
         var doctor = (await Authorization.AuthorizeAsync(User, "Doctor")).Succeeded;
         var doctors = (await Authorization.AuthorizeAsync(User, "Doctors")).Succeeded;
         var access = (await Authorization.AuthorizeAsync(User, "Access")).Succeeded;
-        string Go(string action, string controller, string? fragment = null) => Url.Action(action, controller, null, null, null, fragment)!;
+        var action = ViewContext.RouteData.Values["action"]?.ToString();
+        string Go(string target, string controller, string? fragment = null) => Url.Action(target, controller, null, null, null, fragment)!;
+        MwzMenuItem Option(string label, string target, string controller, string icon) => new(T[label], Go(target, controller), icon, current == controller && action == target);
 
         menu.Add(new(T["Home"], Go("Index", "Home"), "house", current == "Home"));
 
-        var care = new List<MwzMenuItem> { MwzMenuItem.Heading(T["Appointments"]), new(T["AppointmentCalendarMenu"], Go("Index", "Appointments"), "calendar3") };
-        if (doctor) { care.Add(new(T["Agenda"], Go("Index", "Agenda"), "clock")); }
+        var care = new List<MwzMenuItem> { MwzMenuItem.Heading(T["Appointments"]), Option("AppointmentCalendarMenu", "Index", "Appointments", "calendar3") };
+        if (doctor) { care.Add(Option("Agenda", "Index", "Agenda", "clock")); }
         care.Add(MwzMenuItem.Heading(T["Leaves"]));
-        care.Add(new(T["LeaveRegistry"], Go("Index", "Leaves"), "clipboard-check"));
-        care.Add(new(T["LeaveCalendar"], Go("Calendar", "Leaves"), "calendar3"));
-        care.Add(new(T["PatientFile"], Go("Record", "LeaveDocuments"), "folder2"));
+        care.Add(Option("LeaveRegistry", "Index", "Leaves", "clipboard-check"));
+        care.Add(Option("LeaveCalendar", "Calendar", "Leaves", "calendar3"));
+        care.Add(Option("PatientFile", "Record", "LeaveDocuments", "folder2"));
         menu.Add(new(T["MedicalCareMenu"], "", "heart-pulse", current is "Appointments" or "Leaves" or "LeaveDocuments" or "Agenda") { Children = care });
 
         if (clinical || inventory)
         {
             var resources = new List<MwzMenuItem>();
-            if (clinical) { resources.Add(new(T["ClinicalRecords"], Go("Index", "ClinicalRecords"), "folder2")); }
-            if (inventory) { resources.Add(new(T["Inventory"], Go("Index", "Inventory"), "box-seam")); }
+            if (clinical) { resources.Add(Option("ClinicalRecords", "Index", "ClinicalRecords", "folder2")); }
+            if (inventory) { resources.Add(Option("Inventory", "Index", "Inventory", "box-seam")); }
             menu.Add(new(T["MedicalResourcesMenu"], "", "folder2", current is "ClinicalRecords" or "Inventory") { Children = resources });
         }
 
         if (doctors || access)
         {
             var administration = new List<MwzMenuItem>();
-            if (doctors) { administration.Add(new(T["Doctors"], Go("Doctors", "Admin"), "clipboard2-pulse")); }
+            if (doctors) { administration.Add(Option("Doctors", "Doctors", "Admin", "clipboard2-pulse")); }
             if (access)
             {
-                administration.Add(new(T["Access"], Go("Access", "Admin"), "shield-lock"));
-                administration.Add(new(T["Audit"], Go("Audit", "Admin"), "journal-text"));
+                administration.Add(Option("Access", "Access", "Admin", "shield-lock"));
+                administration.Add(Option("Audit", "Audit", "Admin", "journal-text"));
             }
             menu.Add(new(T["ConfigurationAdministration"], "", "shield-lock", current == "Admin") { Children = administration });
         }
@@ -55,7 +59,7 @@
             {
                 Children =
                 [
-                    new(T["AllConfiguration"], Go("Index", "Configuration"), "gear"),
+                    Option("AllConfiguration", "Index", "Configuration", "gear"),
                     new(T["ConfigurationGeneral"], Go("Index", "Configuration", "general"), "gear") { SeparatorBefore = true },
                     new(T["ConfigurationAppointments"], Go("Index", "Configuration", "appointments"), "calendar3"),
                     new(T["ConfigurationDocuments"], Go("Index", "Configuration", "documents"), "paperclip"),
@@ -86,6 +90,8 @@
         // Ambiente y versión («PRD · v1.0.0») los pone la barra superior de MWZSystem.Ui desde Mwz:Ambiente.
         Description = $"{Settings.Value.DisplayName}: {T["MedicalService"]}",
         Theme = "medicapp",
+        // Rosa aprobado por el usuario el 2026-12-30; el tema del paquete todavía trae el turquesa.
+        PrimaryColor = "#b5256f",
         Lang = "es-MX",
         HomeUrl = Url.Action("Index", "Home")!,
         Navigation = MwzNavigation.Top,
@@ -117,7 +123,7 @@
         Libraries = MwzLibraries.None,
         LoadSelect2 = false,
         LoadDataTables = false,
-        // Botones con el color de su acción, el criterio de Trainify; avisos sólidos y alertas claras.
+        // Botones con el color de su acción; mwz-moderno.css los pasa a tonos suaves.
         ActionColors = true
     };
     ViewData[MwzShell.ViewDataKey] = shell;
@@ -126,7 +132,8 @@
 }
 @section Head {
     <link rel="icon" href="~/branding/medicapp.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="~/css/medicapp-base.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/mwz-moderno.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/identidad.css" asp-append-version="true" />
     @if (select2) { <link rel="stylesheet" href="~/lib/select2/select2.min.css" /> }
     <link rel="stylesheet" href="~/css/medicapp.css" asp-append-version="true" />
     @await RenderSectionAsync("Styles", required: false)
@@ -138,6 +145,13 @@
 @section BeforeMain {
     @* medicapp.js lee de aquí los textos traducidos. *@
     <div hidden id="medic-labels" data-invalid-form="@T["FeedbackInvalidForm"]" data-confirm="@T["Confirm"]" data-cancel="@T["Cancel"]"></div>
+    @* listas.js pone una copia arriba de cada tabla. *@
+    <template id="lista-herramientas">
+        <div class="lista-herramientas">
+            <details class="lista-columnas"><summary class="btn btn-sm btn-outline-secondary"><medic-icon name="columns"/><span data-texto="@T["ListColumns"]" data-una="@T["ListHiddenOne"]" data-varias="@T["ListHiddenMany"]">@T["ListColumns"]</span></summary><div class="lista-opciones" role="group" aria-label="@T["ListColumns"]"></div></details>
+            <button type="button" class="btn btn-sm btn-outline-secondary lista-completa"><medic-icon name="expand"/><span data-texto="@T["ListFull"]" data-salir="@T["ListExitFull"]">@T["ListFull"]</span></button>
+        </div>
+    </template>
 }
 <div class="container-fluid app-width">
     @RenderBody()
@@ -149,5 +163,6 @@
         <script src="~/lib/select2/es.js"></script>
     }
     <script src="~/js/medicapp.js" asp-append-version="true"></script>
+    <script src="~/js/listas.js" asp-append-version="true"></script>
     @await RenderSectionAsync("Scripts", required: false)
 }

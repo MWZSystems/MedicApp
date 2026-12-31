@@ -11,9 +11,9 @@ public class ActionColorTests
     private static readonly string AppFolder = FindAppFolder();
 
     [Fact]
-    public void Usa_MWZSystem_Ui_1_10_0()
+    public void Usa_MWZSystem_Ui_1_15_1()
     {
-        Assert.Equal(new Version(1, 10, 0, 0), typeof(MwzShell).Assembly.GetName().Version);
+        Assert.Equal(new Version(1, 15, 1, 0), typeof(MwzShell).Assembly.GetName().Version);
     }
 
     [Fact]
@@ -33,23 +33,24 @@ public class ActionColorTests
     }
 
     [Fact]
-    public void Los_botones_solidos_no_conservan_el_turquesa_de_la_marca()
+    public void Ningun_estilo_ni_vista_conserva_el_turquesa_anterior()
     {
-        // El turquesa encima de .btn-primary taparía el azul de «Guardar»; la marca sigue en el menú y los contornos.
-        foreach (var file in new[] { "medicapp.css", "medicapp-base.css" })
+        foreach (var file in new[] { "css/medicapp.css", "css/calendar.css", "branding/medicapp.svg" })
         {
-            var css = File.ReadAllText(Path.Combine(AppFolder, "wwwroot", "css", file));
-            Assert.DoesNotMatch(@"\.btn-primary\s*[{:,]", css);
+            Assert.DoesNotMatch("(?i)#(117d8b|173f49|e7f3f4|f4f8f9|bed1d6)", File.ReadAllText(Path.Combine(AppFolder, "wwwroot", file)));
         }
     }
 
     [Theory]
-    // Contorno de los botones neutros (descargar, ir a otra pantalla): texto oscuro de la marca sobre blanco y al pasar el cursor.
-    [InlineData("#173f49", "#ffffff")]
-    [InlineData("#173f49", "#e7f3f4")]
-    // Textos de la marca sobre el fondo de la página.
-    [InlineData("#173f49", "#f4f8f9")]
-    [InlineData("#5b737a", "#ffffff")]
+    // Rosa de la identidad: blanco encima, y su oscuro (20 % de negro) sobre el tono (13 % sobre blanco) y el tono fuerte (22 %).
+    [InlineData("#ffffff", "#b5256f")]
+    [InlineData("#911e59", "#f5e3ec")]
+    [InlineData("#911e59", "#efcfdf")]
+    // Texto de ayuda y estados.
+    [InlineData("#5c6670", "#ffffff")]
+    [InlineData("#14532d", "#d5f0dc")]
+    [InlineData("#8a1a10", "#fbd9d9")]
+    [InlineData("#5c3700", "#ffe9b8")]
     // Texto de la paleta común sobre cada color de botón.
     [InlineData("#ffffff", "#0d6efd")]
     [InlineData("#ffffff", "#198754")]
@@ -63,14 +64,10 @@ public class ActionColorTests
     }
 
     [Fact]
-    public void Los_colores_de_la_marca_son_los_que_se_revisan()
+    public void El_borde_de_los_campos_alcanza_tres_a_uno()
     {
-        var css = File.ReadAllText(Path.Combine(AppFolder, "wwwroot", "css", "medicapp.css"))
-            + File.ReadAllText(Path.Combine(AppFolder, "wwwroot", "css", "medicapp-base.css"));
-        Assert.Contains("--dark-color:#173f49", css);
-        Assert.Contains("--gray-color:#5b737a", css);
-        Assert.Contains("--primary-soft:#e7f3f4", css);
-        Assert.Contains("background:#f4f8f9", css);
+        Assert.Contains("border-color: #737d87", File.ReadAllText(Path.Combine(AppFolder, "wwwroot", "css", "medicapp.css")));
+        Assert.True(MwzActionColors.Contrast("#737d87", "#ffffff") >= 3);
     }
 
     private static string FindAppFolder()

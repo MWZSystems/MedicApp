@@ -14,4 +14,4 @@ Las ventanas son fechas/horas explícitas; no se replican cargas Excel/SSIS ni d
 
 Insove se adapta a Razor y Bootstrap con su CSS original local y una capa propia de aplicación. Se preserva la procedencia del template proporcionado por el usuario. No se incluyen sus claves de licencia ni recursos remotos. Los scripts opcionales, blogs, precios y marketing no pertenecen a la aplicación operativa.
 
-Actualización, 11 de noviembre de 2026: por instrucción del usuario se retiró el CSS de Insove para que la aplicación pueda comercializarse sin depender de licencias de terceros. La base visual es propia (`wwwroot/css/medicapp-base.css`) sobre Bootstrap.
+Actualización, 11 de noviembre de 2026: por instrucción del usuario se retiró el CSS de Insove para que la aplicación pueda comercializarse sin depender de licencias de terceros. La base visual es propia sobre Bootstrap; desde el 30 de diciembre de 2026 es `wwwroot/css/mwz-moderno.css`.

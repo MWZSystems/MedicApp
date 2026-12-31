@@ -1,6 +1,6 @@
 @model MedicalDashboard?
 @{ ViewData["Title"] = T["Home"]; }
-<section class="hero"><div class="hero-emblem"><medic-icon name="stethoscope"/></div><span class="eyebrow">@T["MedicalService"]</span><h1>@T["Welcome"]</h1><p>@T["WelcomeDetail"]</p><a class="btn btn-primary" asp-controller="Appointments" asp-action="Book"><medic-icon name="calendar"/>@T["Book"]</a></section>
+<section class="card mod-bienvenida"><h1>@T["Welcome"]</h1><p>@T["WelcomeDetail"]</p><a class="btn btn-primary align-self-start" asp-controller="Appointments" asp-action="Book"><medic-icon name="calendar"/>@T["Book"]</a></section>
 @if (Model != null)
 {
     <section aria-labelledby="dash-mine"><h2 id="dash-mine" class="h5">@T["DashMineTitle"]</h2>

@@ -20,8 +20,8 @@ public class LeavesController(MedicDbContext db, MedicalAccess access, Trainify.
         var search = this.Search();
         if (search != null) { var people = ListFiltering.People(db, search); query = query.Where(x => x.Reference.Contains(search) || people.Contains(x.PersonId)); }
         if (int.TryParse(this.Value("state"), out var state) && Enum.IsDefined(typeof(LeaveStatus), state)) { query = query.Where(x => (int)x.Status == state); }
-        this.Filters(ListFiltering.Choice("state", "Status", Enum.GetValues<LeaveStatus>().Select(x => (((int)x).ToString(System.Globalization.CultureInfo.InvariantCulture), x.ToString())).ToArray()));
-        var model = await reader.PageAsync(query.OrderByDescending(x => x.StartsAt).ThenBy(x => x.Id), this, search, from, to, ct);
+        this.Filters(ListFiltering.Choice("state", "Status", Enum.GetValues<LeaveStatus>().Select(x => (((int)x).ToString(System.Globalization.CultureInfo.InvariantCulture), x.ToString())).ToArray()), range.From, range.To);
+        var model = await reader.PageAsync(query.OrderByDescending(x => x.StartsAt).ThenBy(x => x.Id), this, search, ct);
         model.CurrentDoctorId = doctor;
         model.People = await reader.NamesAsync(model.Items.Select(x => x.PersonId), ct);
         var ids = model.Items.Select(x => x.Id).ToArray();

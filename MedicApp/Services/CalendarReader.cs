@@ -70,7 +70,7 @@ public class CalendarReader(MedicDbContext db, TrainifyDbContext shared, Medical
             var title = isDoctor ? employeeName : text["MyAppointment"].Value;
             if (doctors.Any(x => x.Id == row.DoctorId && x.ProfessionalLicense == DemoDataService.DoctorLicense)) { title = "DEMO · " + title; }
             var state = text[row.Status.ToString()].Value;
-            var color = row.Status switch { AppointmentStatus.Attended => "#237b54", AppointmentStatus.Cancelled => "#74818a", AppointmentStatus.NoShow => "#a44f36", _ => "#147d91" };
+            var color = row.Status switch { AppointmentStatus.Attended => "#237b54", AppointmentStatus.Cancelled => "#66727b", AppointmentStatus.NoShow => "#a44f36", _ => "#147d91" };
             result.Add(new(row.Id.ToString(CultureInfo.InvariantCulture), $"{title} · {state}", LocalText(row.StartsAt), LocalText(row.EndsAt), false, color, ["calendar-appointment"],
                 new CalendarEventDetails
                 {

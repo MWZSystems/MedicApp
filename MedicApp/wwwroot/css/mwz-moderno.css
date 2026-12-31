@@ -1,0 +1,217 @@
+/* Aspecto común de las aplicaciones de MWZSystem, sobre Bootstrap y MWZSystem.Ui con ActionColors = true.
+   Todo sale de --mwz-primary, el color de la aplicación o de la sección. Las reglas están en ESTANDAR-DISENO.md.
+   Se carga después de mwz-ui.css; lo propio de la aplicación va en su hoja, no aquí. */
+body {
+    --mod-fondo: color-mix(in srgb, var(--mwz-primary) 5%, #fafbfc);
+    --mod-tono: color-mix(in srgb, var(--mwz-primary) 13%, #fff);
+    --mod-tono-fuerte: color-mix(in srgb, var(--mwz-primary) 22%, #fff);
+    --mod-linea: color-mix(in srgb, var(--mwz-primary) 10%, #e3e6ea);
+
+    /* Lo que cada aplicación cambia en identidad.css para no parecerse a las demás. */
+    --id-radio: 999px;                      /* botones, etiquetas y opciones del menú */
+    --id-radio-campo: .7rem;
+    --id-radio-tarjeta: 1.25rem;
+    --id-tarjeta-borde: 0 solid transparent;
+    --id-tarjeta-sombra: 0 1px 3px color-mix(in srgb, var(--mwz-primary) 18%, transparent);
+    --id-barra: var(--mod-tono);
+    --id-barra-texto: #1f2933;
+    --id-barra-cursor: var(--mod-tono-fuerte);
+    --id-barra-linea: 0 solid transparent;
+    --id-encabezado: var(--mod-tono);       /* títulos de las tablas */
+    --id-encabezado-texto: #35414d;
+    --id-celda: .5rem;                      /* aire de los renglones: .35rem para mucho dato, .75rem para pantalla táctil */
+    --id-boton-alto: 2.75rem;
+
+    --bs-border-color: var(--mod-linea);
+    --bs-border-radius: var(--id-radio-campo);
+    background: var(--mod-fondo);
+}
+
+/* Barra y menú: lo elegido es una píldora. El menú oscuro conserva sus colores. */
+.mwz-topbar { border-bottom: var(--id-barra-linea); background: var(--id-barra); }
+.mwz-topbar :is(.mwz-brand, .mwz-icon-btn) { color: var(--id-barra-texto); }
+.mwz-icon-btn { border-radius: var(--id-radio); }
+.mwz-icon-btn:hover { background: var(--id-barra-cursor); }
+.mwz-menu a,
+.mwz-menu-grupo,
+.mwz-topnav-link { border-radius: var(--id-radio); padding-inline: 1rem; }
+.mwz-menu ul { border-left: 0; }
+.mwz-shell:not(.mwz-nav-oscura) :is(.mwz-menu a, .mwz-menu-grupo):hover { background: var(--mod-fondo); }
+.mwz-shell:not(.mwz-nav-oscura) :is(.mwz-menu a, .mwz-topnav-link)[aria-current="page"] { background: var(--mod-tono-fuerte); }
+.mwz-nav-oscura .mwz-menu a[aria-current="page"] { box-shadow: none; }
+
+/* El menú de arriba está sobre la barra; en teléfono es un panel blanco y conserva sus colores. */
+@media (min-width: 992px) {
+    .mwz-topbar .mwz-topnav-link { color: var(--id-barra-texto); }
+    .mwz-topbar .mwz-topnav-link:is([aria-current="page"], .mwz-grupo-activo) { background: var(--mod-tono-fuerte); color: var(--mwz-primary-dark); }
+    .mwz-topbar .mwz-topnav-link:not([aria-current="page"], .mwz-grupo-activo):is(:hover, [aria-expanded="true"]) { background: var(--id-barra-cursor); color: var(--id-barra-texto); }
+}
+
+/* Tarjetas */
+.card,
+.mwz-indicador,
+.mwz-grafica {
+    border: var(--id-tarjeta-borde);
+    border-radius: var(--id-radio-tarjeta);
+    box-shadow: var(--id-tarjeta-sombra);
+}
+
+.card-header { border-bottom-color: var(--mod-linea); background: none; }
+.card-footer { border-top-color: var(--mod-linea); background: none; }
+
+.mwz-indicador > i {
+    display: grid;
+    place-items: center;
+    width: 3.25rem;
+    height: 3.25rem;
+    border-radius: min(1rem, var(--id-radio));
+    background: color-mix(in srgb, var(--mwz-tono, var(--mwz-primary)) 13%, #fff);
+    font-size: 1.5rem;
+}
+
+.mwz-pendientes li:last-child { padding-bottom: 0; border-bottom: 0; }
+
+/* Botones: uno fuerte por pantalla y los demás en tono suave. El color sigue diciendo la acción. */
+.btn { --bs-btn-border-radius: var(--id-radio); --bs-btn-padding-x: 1.1rem; }
+.btn:not(.btn-sm, .btn-link, .btn-close) { min-height: var(--id-boton-alto); }
+.btn-sm,
+.btn-group-sm > .btn { --bs-btn-border-radius: var(--id-radio); --bs-btn-padding-x: .9rem; }
+.btn-icono { display: inline-grid; place-items: center; width: 2.75rem; height: 2.75rem; padding: 0; }
+.btn:focus-visible { outline: 3px solid var(--mwz-primary); outline-offset: 2px; box-shadow: none; }
+
+.mwz-colores-accion :is(.btn-primary, .btn-mwz-buscar) {
+    --boton: var(--mwz-primary);
+    --boton-cursor: var(--mwz-primary-dark);
+    --boton-texto: #fff;
+}
+
+/* Donde hay buscador, el fuerte es Buscar. */
+.mwz-colores-accion :is(.btn-info, .btn-mwz-documento, .btn-mwz-avisar),
+.mwz-colores-accion .mwz-main:has(.btn-mwz-buscar) .mwz-page-title .btn-primary,
+.mwz-colores-accion .mwz-pendientes .btn-primary {
+    --boton: var(--mod-tono);
+    --boton-cursor: var(--mod-tono-fuerte);
+    --boton-texto: var(--mwz-primary-dark);
+}
+
+.mwz-colores-accion .btn-secondary { --boton: #e6e9ee; --boton-cursor: #d8dde4; --boton-texto: #2b3440; }
+.mwz-colores-accion .btn-success { --boton: #1a7f37; --boton-cursor: #14632b; --boton-texto: #fff; }
+.mwz-colores-accion :is(.btn-warning, .btn-mwz-pausa) { --boton: #ffe9b8; --boton-cursor: #ffdd93; --boton-texto: #5c3700; }
+.mwz-colores-accion .btn-danger { --boton: #fbd9d9; --boton-cursor: #f6c1c1; --boton-texto: #8a1a10; }
+
+.mwz-colores-accion :is(.btn-primary, .btn-info, .btn-secondary, .btn-success, .btn-warning, .btn-danger, .btn-mwz-buscar, .btn-mwz-documento, .btn-mwz-pausa, .btn-mwz-avisar) {
+    --bs-btn-color: var(--boton-texto);
+    --bs-btn-bg: var(--boton);
+    --bs-btn-border-color: transparent;
+    --bs-btn-hover-color: var(--boton-texto);
+    --bs-btn-hover-bg: var(--boton-cursor);
+    --bs-btn-hover-border-color: transparent;
+    --bs-btn-active-color: var(--boton-texto);
+    --bs-btn-active-bg: var(--boton-cursor);
+    --bs-btn-active-border-color: transparent;
+    --bs-btn-disabled-color: var(--boton-texto);
+    --bs-btn-disabled-bg: var(--boton);
+    --bs-btn-disabled-border-color: transparent;
+}
+
+.btn-outline-secondary,
+.mwz-colores-accion .btn-outline-primary {
+    --bs-btn-color: #3d4854;
+    --bs-btn-border-color: #b9c1cb;
+    --bs-btn-hover-color: var(--mwz-primary-dark);
+    --bs-btn-hover-bg: var(--mod-tono);
+    --bs-btn-hover-border-color: #b9c1cb;
+    --bs-btn-active-color: var(--mwz-primary-dark);
+    --bs-btn-active-bg: var(--mod-tono-fuerte);
+    --bs-btn-active-border-color: #b9c1cb;
+}
+
+/* Piezas pequeñas */
+/* Sobre el fondo con tono, el color de la aplicación puede no alcanzar el contraste: el texto usa el oscuro. */
+.nav { --bs-nav-link-color: var(--mwz-primary-dark); }
+.nav-pills { --bs-nav-pills-border-radius: var(--id-radio); }
+.nav-pills .nav-link { font-weight: 600; }
+.nav-pills .nav-link:not(.active):hover { background: var(--mod-tono); }
+.badge { --bs-badge-border-radius: var(--id-radio); }
+.pagination { --bs-pagination-border-radius: var(--id-radio-campo); --bs-pagination-border-color: var(--mod-linea); }
+.alert { --bs-alert-border-radius: min(1rem, var(--id-radio-tarjeta)); }
+.alert a:not(.btn) { color: var(--bs-alert-link-color); }
+.mwz-toast { border-radius: min(1rem, var(--id-radio-tarjeta)); }
+.mwz-confirm,
+.modal-content { border-radius: var(--id-radio-tarjeta); }
+
+.dropdown-menu {
+    --bs-dropdown-border-radius: min(1rem, var(--id-radio-tarjeta));
+    --bs-dropdown-border-color: var(--mod-linea);
+    --bs-dropdown-link-hover-bg: var(--mod-tono);
+    box-shadow: 0 .6rem 1.75rem rgba(31, 41, 51, .16);
+}
+
+/* Campos */
+.select2-container--bootstrap-5 .select2-selection { border-radius: var(--bs-border-radius) !important; }
+
+@media (max-width: 767.98px) {
+    /* El texto de una lista a media pantalla cabe completo. */
+    .form-select { padding-inline: .6rem 1.75rem; background-position: right .5rem center; }
+}
+
+/* Tablas */
+.table { --bs-table-hover-bg: color-mix(in srgb, var(--mwz-primary) 6%, transparent); }
+/* Con la tabla en el selector le gana al fondo que pone DataTables. */
+table.table.table > thead > tr > th { background-color: var(--id-encabezado); color: var(--id-encabezado-texto); border-bottom: 0; }
+.table > :not(caption) > * > * { padding: var(--id-celda) .5rem; }
+.table > thead th:first-child { border-start-start-radius: var(--id-radio-campo); border-end-start-radius: var(--id-radio-campo); }
+.table > thead th:last-child { border-start-end-radius: var(--id-radio-campo); border-end-end-radius: var(--id-radio-campo); }
+.table .form-check-input { width: 1.5rem; height: 1.5rem; border-color: #6f7c89; }
+
+/* Tabla ancha: <div class="table-responsive tabla-marco"><table class="table table-hover tabla-ancha">.
+   La columna que identifica el renglón lleva .tabla-fija y cada cantidad en cero, .tabla-cero. */
+.table.tabla-ancha > * > tr > :is(th, td) { padding: .35rem .3rem; font-size: .875rem; font-variant-numeric: tabular-nums; }
+.tabla-cero { color: #667085; }
+
+@media (min-width: 768px) {
+    /* --mod-arriba es lo que ocupa la página antes de la tabla. */
+    .tabla-marco { max-height: max(18rem, calc(100dvh - var(--mod-arriba, 27rem) - 1rem)); scroll-padding: 4rem 0 0 8rem; }
+    .tabla-ancha .tabla-fija { position: sticky; left: 0; z-index: 1; min-width: 7rem; background: var(--bs-body-bg); }
+    .tabla-marco thead th { position: sticky; top: 0; z-index: 2; border-radius: 0 !important; }
+    .tabla-marco thead .tabla-fija { z-index: 3; background: var(--id-encabezado); }
+}
+
+/* En teléfono cada renglón de .tabla-fichas se lee como una ficha; cada celda lleva data-columna con su título. */
+@media (max-width: 767.98px) {
+    .tabla-fichas thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .tabla-fichas :is(tbody, tr, th, td) { display: block; }
+    .tabla-fichas tr { padding: .5rem 0; border-bottom: 1px solid var(--bs-border-color); }
+    .tabla-fichas :is(th, td) { padding: .125rem .25rem; border: 0; text-align: start !important; overflow-wrap: anywhere; }
+    .tabla-fichas [data-columna]::before { content: attr(data-columna) ": "; font-weight: 600; }
+}
+
+/* Qué cambió. El color nunca va solo: lo acompaña un icono o un texto. */
+.cambio-sube { --cambio-fondo: #d5f0dc; --cambio-borde: #1a7f37; }
+.cambio-baja { --cambio-fondo: #fbd9d9; --cambio-borde: #b42318; }
+.cambio-despues { --cambio-fondo: #ffe9b8; --cambio-borde: #9a5b00; }
+.cambio-antes { --cambio-fondo: #d6e6ff; --cambio-borde: #1d4ed8; }
+.cambio-nuevo { --cambio-fondo: #d2f1ee; --cambio-borde: #0f766e; }
+.cambio-quitado { --cambio-fondo: #e4e4e9; --cambio-borde: #52525b; }
+
+.table td[class*="cambio-"] { background: var(--cambio-fondo); color: #1f2328; box-shadow: inset 0 -3px var(--cambio-borde); }
+
+.cambio-etiqueta {
+    display: inline-block;
+    padding: .05rem .5rem;
+    border: 1px solid var(--cambio-borde);
+    border-radius: var(--id-radio);
+    background: var(--cambio-fondo);
+    color: #1f2328;
+    font-size: .75rem;
+    font-weight: 600;
+}
+
+/* Bienvenida: el único bloque de color lleno. */
+.mod-bienvenida { padding: 2rem; background: var(--mwz-primary); color: #fff; }
+.mod-bienvenida h1 { margin-bottom: .5rem; font-size: clamp(1.75rem, 4vw, 2.6rem); font-weight: 700; letter-spacing: -.02em; }
+.mod-bienvenida p { max-width: 60ch; margin-bottom: 0; font-size: 1.1rem; }
+
+@media print {
+    .tabla-marco { max-height: none; overflow: visible; }
+}

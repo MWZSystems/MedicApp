@@ -1,1 +1,2 @@
-<section class="panel"><h1><medic-icon name="shield"/>@T["Denied"]</h1><a asp-controller="Home" asp-action="Index"><medic-icon name="home"/>@T["Home"]</a></section>
+@{ ViewData["Title"] = T["Denied"]; }
+<section class="panel"><h1><medic-icon name="shield"/>@T["Denied"]</h1><a class="btn btn-secondary" asp-controller="Home" asp-action="Index"><medic-icon name="chevron-left"/>@T["BackHome"]</a></section>

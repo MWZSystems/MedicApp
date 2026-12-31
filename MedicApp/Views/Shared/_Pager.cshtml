@@ -22,7 +22,7 @@
 }
 <div class="card-footer d-flex flex-wrap gap-2 align-items-center list-pager">
     <p class="m-0 text-secondary">@T["Mostrando {0} a {1} de {2}", info.From, info.To, info.Total]</p>
-    <form method="get" class="d-flex align-items-center gap-2 ms-md-auto">
+    <form method="get" action="@Context.Request.Path" class="d-flex align-items-center gap-2 ms-md-auto">
         @foreach (var item in others.Where(x => x.Key != info.SizeKey))
         {
             foreach (var value in item.Value)

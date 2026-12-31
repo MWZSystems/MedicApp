@@ -1,5 +1,16 @@
 # Changelog
 
+## [Desarrollo 1.0.0] - 2026-12-30 (diseño moderno)
+
+- Identidad rosa (`#b5256f`) con la plantilla común `mwz-moderno.css` y `MWZSystem.Ui` 1.15.1. `medicapp-base.css` se retiró.
+- Listados: «Buscar» y «Limpiar» van juntos en un solo formulario con la búsqueda, los filtros y las fechas. «Limpiar» quita todos los filtros de esa lista.
+- Tablas: primera columna y encabezado fijos, columnas que se eligen y se recuerdan, pantalla completa en cualquier ancho y, en teléfono, cada renglón como ficha.
+- Se quitaron los botones que repetían una opción del menú. El menú marca la página abierta y todo botón con texto lleva icono.
+- Corregido: la pestaña del navegador decía solo «MedicApp» en todas las pantallas; ahora dice cuál es.
+- Corregido: después de un error al capturar un movimiento o adjuntar un documento, «Buscar», «Limpiar» y las páginas siguen en el mismo registro.
+- Accesibilidad: bordes de campos de 3 a 1 o más, foco visible de 3 px y nombre en todos los campos de las tablas.
+- Pruebas: `ModernDesignTests` cuida la plantilla, el menú, los iconos, las tablas y los filtros.
+
 ## [Desarrollo 1.0.0] - 2026-12-30 (hora fija de Chihuahua)
 
 - Con la zona Chihuahua, la hora es siempre UTC-6 y ya no depende de la tabla de zonas del servidor, que daba UTC-7. Una consulta capturada con la hora actual ya no se rechaza como futura.

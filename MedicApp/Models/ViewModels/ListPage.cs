@@ -8,7 +8,5 @@ public class ListPage<T>
     public int Page { get; set; }
     public int Total { get; set; }
     public string Query { get; set; } = "";
-    public DateTime From { get; set; }
-    public DateTime To { get; set; }
     public int? CurrentDoctorId { get; set; }
 }

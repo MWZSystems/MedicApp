@@ -152,7 +152,7 @@ public partial class HttpTests(SqlFixture fixture)
             Assert.Contains("mwz-colores-accion", html);
             Assert.True(MWZSystem.Ui.MwzActionColors.Problems(html).Count == 0, page + ": " + string.Join("; ", MWZSystem.Ui.MwzActionColors.Problems(html)));
         }
-        // Desactivar un horario de consulta va en rojo; Guardar, en azul.
+        // Desactivar un horario de consulta va en rojo; Guardar, en el color de la aplicación.
         var agenda = await client.GetStringAsync("/Agenda");
         Assert.Matches(@"<button class=""btn btn-danger""[^>]*>.*?Desactivar", agenda);
         Assert.Matches(@"class=""btn[^""]*btn-primary""[^>]*>(?:(?!</button>).)*Guardar", System.Net.WebUtility.HtmlDecode(await client.GetStringAsync("/Admin/Access")));

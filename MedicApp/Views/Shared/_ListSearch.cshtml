@@ -1,13 +1,15 @@
 @model SearchBox
 @using Microsoft.AspNetCore.Http
-@* Búsqueda en el servidor de un listado paginado. Conserva los demás filtros de la URL y vuelve a la primera página. *@
+@* Búsqueda y filtros de un listado paginado en el servidor, en un solo formulario: «Buscar» aplica todo y «Limpiar» lo quita
+   todo, también el estado y las fechas. Se conserva lo que no es de este listado (persona, tamaño de página, la otra lista). *@
 @{
-    var key = Model.Name + Paging.SearchKey;
-    var value = Context.Request.Query[key].ToString().Trim();
-    value = value[..Math.Min(value.Length, 100)];
-    var others = Context.Request.Query.Where(x => x.Key != key && x.Key != Model.Name + Paging.PageKey).ToList();
+    var search = Model.Name + Paging.SearchKey;
+    var filters = ViewData["ListFilters"] as IReadOnlyList<ListFilter> ?? [];
+    var own = filters.Select(x => x.Key).Append(search).Append(Model.Name + Paging.PageKey).ToHashSet(StringComparer.OrdinalIgnoreCase);
+    var others = Context.Request.Query.Where(x => !own.Contains(x.Key)).ToList();
+    string Current(string key) { var value = Context.Request.Query[key].ToString().Trim(); return value[..Math.Min(value.Length, 100)]; }
 }
-<form method="get" class="d-flex gap-2 list-search" role="search" data-mwz-texto-carga="@T["LoadingSearch"]">
+<form method="get" action="@Context.Request.Path" class="lista-filtros" role="search" aria-label="@Model.Placeholder" data-mwz-texto-carga="@T["LoadingSearch"]">
     @foreach (var item in others)
     {
         foreach (var other in item.Value)
@@ -15,13 +17,32 @@
             <input type="hidden" name="@item.Key" value="@other" />
         }
     }
-    <div class="input-icon flex-fill">
-
-        <input type="search" name="@key" value="@value" class="form-control" placeholder="@Model.Placeholder" aria-label="@Model.Placeholder" maxlength="100" />
+    <div class="lista-buscar">
+        <label class="form-label" for="@search">@Model.Placeholder</label>
+        <input type="search" id="@search" name="@search" value="@Current(search)" class="form-control" maxlength="100" />
     </div>
-    <button class="btn btn-primary">@T["Search"]</button>
-    @if (value.Length > 0)
+    @foreach (var filter in filters)
     {
-        <a href="@(Context.Request.Path + QueryString.Create(others).ToUriComponent())" class="btn btn-outline-secondary">@T["ListClear"]</a>
+        var id = "filter-" + filter.Key;
+        var value = Current(filter.Key);
+        if (value.Length == 0) { value = filter.DefaultValue ?? ""; }
+        <div>
+            <label class="form-label" for="@id">@T[filter.Label]</label>
+            @if (filter.Options != null)
+            {
+                <select id="@id" name="@filter.Key" class="form-select" data-select2="off">
+                    @if (!filter.Options.Any(x => x.Value == "all")) { <option value="">@T["ListAll"]</option> }
+                    @foreach (var option in filter.Options) { <option value="@option.Value" selected="@(value == option.Value)">@T[option.Text]</option> }
+                </select>
+            }
+            else
+            {
+                <input id="@id" type="@(filter.Date ? "date" : "text")" name="@filter.Key" value="@value" maxlength="100" class="form-control" />
+            }
+        </div>
     }
+    <div class="lista-botones">
+        <button class="btn btn-primary"><medic-icon name="search"/>@T["Search"]</button>
+        <a href="@(Context.Request.Path + QueryString.Create(others).ToUriComponent())" class="btn btn-secondary"><medic-icon name="eraser"/>@T["ListClear"]</a>
+    </div>
 </form>

@@ -1,0 +1,8 @@
+/* Identidad de MedicApp: citas e incapacidades. Rosa aprobado el 2026-12-30, Nunito Sans.
+   Todo muy redondo y con aire: consulta tranquila, pocos datos por pantalla. */
+body {
+    --id-radio: 999px;
+    --id-radio-campo: 1rem;
+    --id-radio-tarjeta: 1.75rem;
+    --id-celda: .65rem;
+}

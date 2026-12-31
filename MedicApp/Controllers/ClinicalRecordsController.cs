@@ -90,7 +90,7 @@ public class ClinicalRecordsController(MedicDbContext db, TrainifyDbContext shar
             }
             catch (MedicalRuleException error) when (error.Message is "EvidenceLimits" or "EvidenceInvalid" or "InvalidClinicalInput") { ModelState.AddModelError("", text[error.Message]); }
         }
-        Response.StatusCode = StatusCodes.Status422UnprocessableEntity; var model = await PageAsync(input.PersonId, 1, 1, ct);
+        Response.StatusCode = StatusCodes.Status422UnprocessableEntity; this.ShowAt("Index", new { personId = input.PersonId }); var model = await PageAsync(input.PersonId, 1, 1, ct);
         if (input.ClinicalVisitId != null) { model.SelectedVisit = await db.ClinicalVisits.AsNoTracking().SingleOrDefaultAsync(x => x.Id == input.ClinicalVisitId && x.PersonId == input.PersonId && x.Available, ct) ?? throw new MedicalRuleException("NotFound"); }
         return View("Index", model);
     }

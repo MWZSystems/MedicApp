@@ -18,8 +18,8 @@ public class AppointmentsController(MedicDbContext db, MedicalAccess access, Med
         var search = this.Search();
         if (search != null) { var people = ListFiltering.People(db, search); var doctorIds = db.Doctors.AsNoTracking().Where(x => people.Contains(x.PersonId)).Select(x => x.Id); query = query.Where(x => people.Contains(x.PersonId) || doctorIds.Contains(x.DoctorId)); }
         if (int.TryParse(this.Value("state"), out var state) && Enum.IsDefined(typeof(AppointmentStatus), state)) { query = query.Where(x => (int)x.Status == state); }
-        this.Filters(ListFiltering.Choice("state", "Status", Enum.GetValues<AppointmentStatus>().Select(x => (((int)x).ToString(System.Globalization.CultureInfo.InvariantCulture), x.ToString())).ToArray()));
-        var model = await reader.PageAsync(query.OrderByDescending(x => x.StartsAt).ThenBy(x => x.Id), this, search, from, to, ct);
+        this.Filters(ListFiltering.Choice("state", "Status", Enum.GetValues<AppointmentStatus>().Select(x => (((int)x).ToString(System.Globalization.CultureInfo.InvariantCulture), x.ToString())).ToArray()), range.From, range.To);
+        var model = await reader.PageAsync(query.OrderByDescending(x => x.StartsAt).ThenBy(x => x.Id), this, search, ct);
         model.CurrentDoctorId = doctor;
         model.People = await reader.NamesAsync(model.Items.Select(x => x.PersonId), ct);
         var doctors = await db.Doctors.AsNoTracking().Where(x => model.Items.Select(a => a.DoctorId).Contains(x.Id)).Select(x => new { x.Id, x.PersonId }).ToListAsync(ct);

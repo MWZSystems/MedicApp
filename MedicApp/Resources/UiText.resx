@@ -866,7 +866,6 @@
   <data name="Siguiente" xml:space="preserve"><value>Siguiente</value></data>
   <data name="ListClear" xml:space="preserve"><value>Limpiar</value></data>
   <data name="ListAll" xml:space="preserve"><value>Todos</value></data>
-  <data name="ListApply" xml:space="preserve"><value>Aplicar filtros</value></data>
   <data name="ListNoMatches" xml:space="preserve"><value>Ninguno coincide con la búsqueda o los filtros.</value></data>
   <data name="ListActive" xml:space="preserve"><value>Activos</value></data>
   <data name="ListInactive" xml:space="preserve"><value>Inactivos</value></data>
@@ -935,4 +934,10 @@
   <data name="LoadingLeaveCalendar" xml:space="preserve"><value>Abriendo el calendario de incapacidades…</value></data>
   <data name="LoadingSearch" xml:space="preserve"><value>Buscando…</value></data>
   <data name="ChooseOption" xml:space="preserve"><value>Selecciona…</value></data>
+  <data name="BackHome" xml:space="preserve"><value>Volver al inicio</value></data>
+  <data name="ListColumns" xml:space="preserve"><value>Columnas</value></data>
+  <data name="ListHiddenOne" xml:space="preserve"><value>oculta</value></data>
+  <data name="ListHiddenMany" xml:space="preserve"><value>ocultas</value></data>
+  <data name="ListFull" xml:space="preserve"><value>Pantalla completa</value></data>
+  <data name="ListExitFull" xml:space="preserve"><value>Salir de pantalla completa</value></data>
 </root>

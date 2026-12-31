@@ -65,6 +65,6 @@ public class InventoryController(MedicDbContext db, TrainifyDbContext shared, In
             }
             catch (MedicalRuleException error) when (error.Message is "InvalidStockInput" or "StockInsufficient" or "StockExpired") { ModelState.AddModelError("", text[error.Message]); }
         }
-        Response.StatusCode = StatusCodes.Status422UnprocessableEntity; return View("Item", await PageAsync(input.StockItemId, 1, input, ct));
+        Response.StatusCode = StatusCodes.Status422UnprocessableEntity; this.ShowAt("Item", new { id = input.StockItemId }); return View("Item", await PageAsync(input.StockItemId, 1, input, ct));
     }
 }

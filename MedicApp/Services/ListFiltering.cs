@@ -33,6 +33,16 @@ public static class ListFiltering
         }
         return controller.RedirectToAction(action, routeValues);
     }
+    /// <summary>
+    /// Una captura con error devuelve la pantalla desde la dirección del envío, que no acepta GET: «Buscar», «Limpiar» y las páginas
+    /// deben apuntar al listado, con su registro.
+    /// </summary>
+    public static void ShowAt(this Controller controller, string action, object routeValues)
+    {
+        var url = controller.Url.Action(action, routeValues)!.Split('?', 2);
+        controller.Request.Path = url[0];
+        controller.Request.QueryString = new(url.Length > 1 ? "?" + url[1] : "");
+    }
     public static ListFilter Choice(string key, string label, params (string Value, string Label)[] values) => new(key, label, values.Select(x => new SelectListItem(x.Label, x.Value)).ToArray());
     public static void Filters(this Controller controller, params ListFilter[] filters) => controller.ViewData["ListFilters"] = filters;
     public static string Value(this Controller controller, string key) => controller.Request.Query[key].ToString().Trim()[..Math.Min(controller.Request.Query[key].ToString().Trim().Length, 100)];

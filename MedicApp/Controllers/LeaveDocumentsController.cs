@@ -35,6 +35,7 @@ public class LeaveDocumentsController(MedicDbContext db, TrainifyDbContext share
         {
             ModelState.AddModelError("", text[error.Message]);
             Response.StatusCode = StatusCodes.Status422UnprocessableEntity;
+            this.ShowAt("Index", new { leaveId = input.LeaveId });
             return View("Index", await PageAsync(input.LeaveId, ct));
         }
         this.Success("EvidenceSaved");

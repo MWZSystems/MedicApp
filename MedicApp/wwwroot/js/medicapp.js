@@ -1,7 +1,6 @@
 "use strict";
 // Los textos traducidos vienen de un elemento de la página (la estructura común es dueña del <body>).
 const labels = document.getElementById("medic-labels")?.dataset ?? {};
-document.querySelectorAll(".app-nav a").forEach(link => { if (link.pathname === window.location.pathname && !link.hash) { link.setAttribute("aria-current", "page"); } });
 if (window.jQuery && jQuery.fn.select2) {
   document.querySelectorAll("select[data-search-url]").forEach(element => {
     jQuery(element).select2({ width: "100%", language: "es", minimumInputLength: 2, ajax: { url: element.dataset.searchUrl, dataType: "json", delay: 300, data: params => ({ term: params.term }), processResults: data => data } });

@@ -105,7 +105,7 @@ public sealed class DemoDataService(IConfiguration configuration, MedicalClock c
             title = people[x.PersonId] + " · " + (x.Status switch { AppointmentStatus.Attended => "Atendida", AppointmentStatus.NoShow => "No asistió", AppointmentStatus.Cancelled => "Cancelada", _ => "Programada" }),
             start = clock.Local(x.StartsAt).ToString("yyyy-MM-dd'T'HH:mm:ss", CultureInfo.InvariantCulture),
             end = clock.Local(x.EndsAt).ToString("yyyy-MM-dd'T'HH:mm:ss", CultureInfo.InvariantCulture),
-            color = x.Status switch { AppointmentStatus.Attended => "#237b54", AppointmentStatus.Cancelled => "#74818a", AppointmentStatus.NoShow => "#a44f36", _ => "#147d91" }
+            color = x.Status switch { AppointmentStatus.Attended => "#237b54", AppointmentStatus.Cancelled => "#66727b", AppointmentStatus.NoShow => "#a44f36", _ => "#147d91" }
         }).ToList();
     }
 }

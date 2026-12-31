@@ -1,6 +1,6 @@
 # Contexto de MedicApp
 
-Actualizado: 4 de noviembre de 2026. Desarrollo v1.0.0; conservar esta versión. El trabajo se identifica por commits y se publica exclusivamente en MedicApp/site9. Consultar AGENTS.md, README.md y docs antes de modificar. No publicar Trainify ni WFMCore, ni registrar secretos, documentos privados o datos personales en Git.
+Actualizado: 30 de diciembre de 2026. Desarrollo v1.0.0; conservar esta versión. El trabajo se identifica por commits y se publica exclusivamente en MedicApp/site9. Consultar AGENTS.md, README.md y docs antes de modificar. No publicar Trainify ni WFMCore, ni registrar secretos, documentos privados o datos personales en Git.
 
 ## Paginación, búsqueda y filtros
 
@@ -103,6 +103,16 @@ Medido con las páginas renderizadas en pruebas y los tamaños del paquete publi
 - Sin `mwz.ocupado`: la carga de horarios de la reserva (ya muestra «Buscando horarios disponibles…» y se cancela al cambiar de día) y las búsquedas de Select2 (tienen su propio «Buscando…»).
 - Verificado: compilación sin advertencias y todas las pruebas, con `LoadingScreenTests` y `HttpTests.Pages_SayWhatTheyAreDoingWhileTheyWait`.
 - Pendiente: probarlo en un navegador. La app local solo arranca contra la base de producción y el servidor de pruebas no sirve `_content/MWZSystem.Ui`; se revisó con las vistas y las páginas renderizadas. No publicado (falta la conexión del sitio).
+
+## Diseño moderno — 2026-12-30
+
+- `wwwroot/css/mwz-moderno.css` e `identidad.css` son copias sin editar del estándar (Estandares/4-Diseno). Lo propio va en `medicapp.css` y `calendar.css`; el color sale de `PrimaryColor` en `_Layout.cshtml`.
+- `wwwroot/js/listas.js` da a cada `.tabla-marco` la columna fija, «Columnas» (se recuerda en el navegador), «Pantalla completa» y las fichas de teléfono. El fondo, el desplazamiento y el botón para salir no dependen del ancho: al girar el teléfono se puede salir.
+- `_ListSearch.cshtml` es el único formulario de búsqueda y filtros; `_ListFilters` y `_Range` ya no existen. `ListReader.Range` devuelve también sus dos filtros de fecha.
+- Cuando una captura con error devuelve un listado, el controlador llama a `ShowAt` para que sus enlaces apunten al listado y no a la dirección del envío.
+- Verificado: 207 pruebas; 29 pantallas sin errores de accesibilidad; revisión en navegador a 1400, 844, 390 y 375 px con datos ficticios en LocalDB.
+- Sin verificar: impresión en papel, un teléfono real y un lector de pantalla. No publicado.
+- Diferencia con el estándar: `.claude/rules/pantallas.md` pide «Guardar» azul y colores sólidos; la plantilla usa el color de la aplicación y tonos suaves. La regla no se cambió.
 
 ## Colores por acción — MWZSystem.Ui 1.7.0, 2026-11-21
 

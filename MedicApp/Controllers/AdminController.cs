@@ -19,7 +19,7 @@ public class AdminController(MedicDbContext db, TrainifyDbContext shared, Medica
         if (bool.TryParse(this.Value("active"), out var active)) { query = query.Where(x => x.Available == active); }
         if (bool.TryParse(this.Value("recurring"), out var recurring)) { query = query.Where(x => x.UseRecurringSchedule == recurring); }
         this.Filters(ListFiltering.Choice("active", "ListAvailability", ("true", "ListActive"), ("false", "ListInactive")), ListFiltering.Choice("recurring", "ListRecurring", ("true", "ListAutomatic"), ("false", "ListManual")));
-        var model = await reader.PageAsync(query.OrderBy(x => x.Id), this, search, null, null, ct);
+        var model = await reader.PageAsync(query.OrderBy(x => x.Id), this, search, ct);
         model.People = await reader.NamesAsync(model.Items.Select(x => x.PersonId), ct);
         return View(model);
     }
@@ -57,7 +57,7 @@ public class AdminController(MedicDbContext db, TrainifyDbContext shared, Medica
         if (bool.TryParse(this.Value("active"), out var active)) { query = query.Where(x => x.Available == active); }
         query = this.Value("permission") switch { "doctors" => query.Where(x => x.ManageDoctors), "access" => query.Where(x => x.ManageAccess), "clinical" => query.Where(x => x.ManageClinicalRecords), "inventory" => query.Where(x => x.ManageInventory), "integration" => query.Where(x => x.ReadIntegration), _ => query };
         this.Filters(ListFiltering.Choice("active", "ListAvailability", ("true", "ListActive"), ("false", "ListInactive")), ListFiltering.Choice("permission", "ListPermission", ("doctors", "ManageDoctors"), ("access", "ManageAccess"), ("clinical", "ManageClinicalRecords"), ("inventory", "ManageInventory"), ("integration", "ReadIntegration")));
-        var model = await reader.PageAsync(query.OrderBy(x => x.Id), this, search, null, null, ct);
+        var model = await reader.PageAsync(query.OrderBy(x => x.Id), this, search, ct);
         var ids = model.Items.Select(x => x.UserId).ToArray();
         ViewBag.AccountNames = await shared.Users.AsNoTracking().Where(x => ids.Contains(x.Id)).ToDictionaryAsync(x => x.Id, x => x.UserName ?? x.Id, ct);
         return View(model);
@@ -101,7 +101,7 @@ public class AdminController(MedicDbContext db, TrainifyDbContext shared, Medica
         var entity = this.Value("entity"); if (entity.Length > 0) { query = query.Where(x => x.EntityType.Contains(entity)); }
         var operation = this.Value("operation"); if (operation.Length > 0) { query = query.Where(x => x.Operation.Contains(operation)); }
         this.Filters(new("entity", "ListEntityFilter"), new("operation", "ListOperationFilter"), new("from", "From", Date: true), new("to", "To", Date: true));
-        var model = await reader.PageAsync(query.OrderByDescending(x => x.Id), this, search, null, null, ct);
+        var model = await reader.PageAsync(query.OrderByDescending(x => x.Id), this, search, ct);
         var ids = model.Items.Select(x => x.UpdatedById).ToArray();
         ViewBag.AccountNames = await shared.Users.AsNoTracking().Where(x => ids.Contains(x.Id)).ToDictionaryAsync(x => x.Id, x => x.UserName ?? x.Id, ct);
         return View(model);
